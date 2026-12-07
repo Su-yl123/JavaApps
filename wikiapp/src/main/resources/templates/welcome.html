@@ -1,0 +1,20 @@
+<!--
+Name: yangxinqi
+Student ID: 1580542
+BIT235 Part A
+Welcome view page: shown when login credentials are correct
+-->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF‑8">
+    <title>Welcome</title>
+</head>
+<body>
+<div style="margin:40px">
+    <h1>Welcome, <span th:text="${name}"></span> !</h1>
+    <p>You have successfully logged into the Wiki Admin system.</p>
+    <a th:href="@{/login}">Back to Login Page</a>
+</div>
+</body>
+</html>

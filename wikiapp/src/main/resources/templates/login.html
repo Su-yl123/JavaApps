@@ -1,0 +1,39 @@
+<!--
+Name: yangxinqi
+Student ID: 1580542
+BIT235 Part A
+Login view page: provides username & password input form for Wiki administrator
+-->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Wiki Admin Login</title>
+    <style>
+        .container{ width:400px; margin:40px auto; }
+        .form-item{ margin:15px 0; }
+        label{ font-size:22px; display:block; margin-bottom:6px; }
+        input{ width:100%; padding:8px; box-sizing: border-box; font-size:18px;}
+        button{ background:#4285F4; color:white; padding:10px 30px; font-size:20px; border:none;}
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Wiki Administrator Login</h2>
+    <!-- Form send POST request to /login endpoint -->
+    <form th:action="@{/login}" method="post">
+        <div class="form-item">
+            <label>Username</label>
+            <input type="text" name="username">
+        </div>
+        <div class="form-item">
+            <label>Password</label>
+            <input type="password" name="password">
+        </div>
+        <div class="form-item">
+            <button type="submit">Login</button>
+        </div>
+    </form>
+</div>
+</body>
+</html>
