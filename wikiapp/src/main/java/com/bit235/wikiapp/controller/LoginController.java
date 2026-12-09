@@ -1,62 +1,78 @@
 /*
-Name: yangxinqi
-Student ID: 1580542
+Student Name: yang xinqi
+Student ID: S1580542
 BIT235 Assessment 2 Part A
-Controller Layer: Handles HTTP GET / POST web requests, connects view and service
+Wiki Administrator Login and User Authentication
 */
 package com.bit235.wikiapp.controller;
 
-import com.bit235.wikiapp.service.LoginService;
-import org.springframework.beans.factory.annotation.Autowired;
+import com.bit235.wikiapp.service.AuthService;
+import jakarta.servlet.http.HttpSession;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
+import java.util.Map;
 
-// @Controller returns Thymeleaf HTML view pages (not JSON response)
+/**
+ * Controller handles login page, login api and logout request
+ */
 @Controller
 public class LoginController {
 
-    // Inject LoginService object managed by Spring framework
-    @Autowired
-    private LoginService loginService;
+    private final AuthService authService;
 
     /**
-     * Handle GET request to "/login" URL
-     * Display the login form webpage to user
-     * @return name of thymeleaf template file
+     * Constructor injection for authentication service
+     * @param authService authentication business logic
      */
-    @GetMapping("/login")
-    public String showLoginPage(){
+    public LoginController(AuthService authService) {
+        this.authService = authService;
+    }
+
+    /**
+     * Serve login form page
+     * @return login template view name
+     */
+    @GetMapping("/")
+    public String loginPage() {
         return "login";
     }
 
     /**
-     * Handle POST request when user submits login form
-     * Receive form parameters and perform authentication via service layer
-     * @param username username input from login form
-     * @param password password input from login form
-     * @param model Model object passes data from backend to HTML view page
-     * @return target template page name (welcome or error)
+     * Serve login‑error page for invalid credentials
+     * @return login‑error template view name
      */
-    @PostMapping("/login")
-    public String doLogin(
-            @RequestParam("username") String username,
-            @RequestParam("password") String password,
-            Model model
-    ){
-        // Call service method to check username and password
-        boolean loginSuccessful = loginService.authenticate(username, password);
+    @GetMapping("/login-error")
+    public String loginErrorPage() {
+        return "login-error";
+    }
 
-        if(loginSuccessful){
-            // Pass username data to welcome view page
-            model.addAttribute("name", username);
-            return "welcome";
-        }else{
-            // Pass error message to error view page for invalid login
-            model.addAttribute("errorMsg","Invalid username or password! Please try again.");
-            return "error";
+    /**
+     * REST API endpoint for ajax login submission
+     * @param body request json body contains username and password
+     * @param session http session to store logged‑in user
+     * @return response entity with login result json
+     */
+    @PostMapping("/api/login")
+    @ResponseBody
+    public ResponseEntity<?> login(@RequestBody Map<String,String> body, HttpSession session){
+        String username = body.get("username");
+        String password = body.get("password");
+        if(authService.authenticate(username,password)){
+            session.setAttribute("user",username);
+            return ResponseEntity.ok(Map.of("success",true,"message","Login successful"));
         }
+        return ResponseEntity.status(401).body(Map.of("success",false,"message","Invalid username or password"));
+    }
+
+    /**
+     * Logout handler, invalidate current user session
+     * @param session active http session
+     * @return redirect back to login page
+     */
+    @GetMapping("/logout")
+    public String logout(HttpSession session){
+        session.invalidate();
+        return "redirect:/";
     }
 }

@@ -1,0 +1,23 @@
+<!--
+Student Name: yang xinqi
+Student ID: S1580542
+BIT235 Assessment 2 Part A
+Wiki Administrator Login and User Authentication
+-->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Wiki – Home</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="home-container">
+    <div class="home-card">
+        <h1>🎉 Welcome, <span th:text="${username}">User</span>!</h1>
+        <p>You have successfully logged into <strong>Wiki</strong>.</p>
+        <a href="/logout" class="btn-logout">Logout</a>
+    </div>
+</div>
+</body>
+</html>

@@ -1,39 +1,53 @@
 <!--
-Name: yangxinqi
-Student ID: 1580542
-BIT235 Part A
-Login view page: provides username & password input form for Wiki administrator
+Student Name: yang xinqi
+Student ID: S1580542
+BIT235 Assessment 2 Part A
+Wiki Administrator Login and User Authentication
 -->
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
-    <title>Wiki Admin Login</title>
-    <style>
-        .container{ width:400px; margin:40px auto; }
-        .form-item{ margin:15px 0; }
-        label{ font-size:22px; display:block; margin-bottom:6px; }
-        input{ width:100%; padding:8px; box-sizing: border-box; font-size:18px;}
-        button{ background:#4285F4; color:white; padding:10px 30px; font-size:20px; border:none;}
-    </style>
+<meta charset="UTF-8">
+<title>Wiki – Login</title>
+<link rel="stylesheet" href="/css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-<div class="container">
-    <h2>Wiki Administrator Login</h2>
-    <!-- Form send POST request to /login endpoint -->
-    <form th:action="@{/login}" method="post">
-        <div class="form-item">
-            <label>Username</label>
-            <input type="text" name="username">
+<div class="login-container">
+    <div class="login-card">
+        <div class="logo">
+            <div class="logo-icon">W</div>
+            <h1>Wiki</h1>
+            <p class="subtitle">The beginning of Web Apps Development</p>
         </div>
-        <div class="form-item">
-            <label>Password</label>
-            <input type="password" name="password">
+        <form id="loginForm">
+            <div class="input-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="Enter your username" required autocomplete="username">
+            </div>
+            <div class="input-group">
+                <label for="password">Password</label>
+                <div class="password-wrap">
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required autocomplete="current-password">
+                    <button type="button" class="toggle-pw" id="togglePw">👁</button>
+                </div>
+            </div>
+            <div class="options">
+                <label class="remember">
+                    <input type="checkbox" id="remember"> Remember me
+                </label>
+                <a href="#" class="forgot">Forgot password?</a>
+            </div>
+            <button type="submit" class="btn-login" id="loginBtn">
+                <span class="btn-text">Sign In</span>
+                <span class="spinner" hidden></span>
+            </button>
+            <div id="message" class="message"></div>
+        </form>
+        <div class="demo-credentials">
         </div>
-        <div class="form-item">
-            <button type="submit">Login</button>
-        </div>
-    </form>
+    </div>
 </div>
+<script src="/js/login.js"></script>
 </body>
 </html>
