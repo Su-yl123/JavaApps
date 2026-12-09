@@ -18,7 +18,6 @@ import java.util.Map;
  */
 @Controller
 public class LoginController {
-
     private final AuthService authService;
 
     /**
@@ -39,8 +38,8 @@ public class LoginController {
     }
 
     /**
-     * Serve login‑error page for invalid credentials
-     * @return login‑error template view name
+     * Serve login-error page for invalid credentials
+     * @return login-error template view name
      */
     @GetMapping("/login-error")
     public String loginErrorPage() {
@@ -50,7 +49,7 @@ public class LoginController {
     /**
      * REST API endpoint for ajax login submission
      * @param body request json body contains username and password
-     * @param session http session to store logged‑in user
+     * @param session http session to store logged-in user
      * @return response entity with login result json
      */
     @PostMapping("/api/login")
