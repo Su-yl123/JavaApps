@@ -1,8 +1,8 @@
 /*
 Student Name: yang xinqi
 Student ID: S1580542
-BIT235 Assessment 2 Part A
-Wiki Administrator Login and User Authentication
+BIT235 Assessment 2 Part B
+Wiki Content Management and Admin Console
 */
 * {
 margin: 0;
@@ -12,7 +12,7 @@ font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 body {
 min-height: 100vh;
-background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+background: linear-gradient(135deg, #2A9D8F 0%, #264653 100%);
 display: flex;
 align-items: center;
 justify-content: center;
@@ -65,7 +65,7 @@ margin-bottom: 30px;
 width: 70px;
 height: 70px;
 margin: 0 auto 15px;
-background: linear-gradient(135deg, #667eea, #764ba2);
+background: linear-gradient(135deg, #2A9D8F, #264653);
 color: #fff;
 font-size: 34px;
 font-weight: 700;
@@ -73,7 +73,7 @@ border-radius: 18px;
 display: flex;
 align-items: center;
 justify-content: center;
-box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+box-shadow: 0 10px 25px rgba(42, 157, 143, 0.4);
 }
 .logo h1 {
 font-size: 28px;
@@ -107,9 +107,9 @@ background: #f7fafc;
 }
 .input-group input:focus {
 outline: none;
-border-color: #667eea;
+border-color: #2A9D8F;
 background: #fff;
-box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
+box-shadow: 0 0 0 4px rgba(42, 157, 143, 0.15);
 }
 .password-wrap {
 position: relative;
@@ -144,7 +144,7 @@ align-items: center;
 gap: 6px;
 }
 .forgot {
-color: #667eea;
+color: #2A9D8F;
 text-decoration: none;
 font-weight: 600;
 }
@@ -154,7 +154,7 @@ text-decoration: underline;
 .btn-login {
 width: 100%;
 padding: 14px;
-background: linear-gradient(135deg, #667eea, #764ba2);
+background: linear-gradient(135deg, #2A9D8F, #264653);
 color: #fff;
 border: none;
 border-radius: 10px;
@@ -166,11 +166,11 @@ display: flex;
 align-items: center;
 justify-content: center;
 gap: 10px;
-box-shadow: 0 8px 20px rgba(102, 126, 234, 0.35);
+box-shadow: 0 8px 20px rgba(42, 157, 143, 0.35);
 }
 .btn-login:hover {
 transform: translateY(-1px);
-box-shadow: 0 12px 25px rgba(102, 126, 234, 0.45);
+box-shadow: 0 12px 25px rgba(42, 157, 143, 0.45);
 }
 .btn-login:active {
 transform: translateY(0);
@@ -197,7 +197,7 @@ font-size: 14px;
 min-height: 20px;
 font-weight: 500;
 }
-.message.error { color: #e53e3e; }
+.message.error { color: #E76F51; }
 .message.success { color: #38a169; }
 .demo-credentials {
 margin-top: 24px;
@@ -254,7 +254,7 @@ height: 70px;
 margin: 0 auto 20px;
 border-radius: 50%;
 background: #fff5f5;
-color: #e53e3e;
+color: #E76F51;
 display: flex;
 align-items: center;
 justify-content: center;
@@ -279,7 +279,7 @@ text-decoration: none;
 .btn-logout {
 display: inline-block;
 padding: 12px 30px;
-background: linear-gradient(135deg, #667eea, #764ba2);
+background: linear-gradient(135deg, #2A9D8F, #264653);
 color: #fff;
 text-decoration: none;
 border-radius: 10px;

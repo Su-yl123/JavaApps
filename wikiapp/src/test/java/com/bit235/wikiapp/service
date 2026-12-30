@@ -1,0 +1,40 @@
+/*
+Student Name: yang xinqi
+Student ID: S1580542
+BIT235 Assessment 2 Part B
+JUnit test for article service
+*/
+package com.bit235.wikiapp.service;
+
+import com.bit235.wikiapp.model.Article;
+import com.bit235.wikiapp.repository.ArticleRepository;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import static org.junit.jupiter.api.Assertions.*;
+
+@SpringBootTest
+public class ArticleServiceTest {
+    @Autowired
+    private ArticleService articleService;
+
+    /**
+     * Test article creation business logic
+     */
+    @Test
+    void testCreateArticle(){
+        Article art = articleService.create("JUnit Test Article","Test content body",1L);
+        assertNotNull(art);
+        assertEquals("JUnit Test Article", art.getTitle());
+    }
+
+    /**
+     * Test article summary truncate method
+     */
+    @Test
+    void testArticleSummary(){
+        Article a = new Article();
+        a.setContent("short text");
+        assertEquals("short text",a.getSummary());
+    }
+}

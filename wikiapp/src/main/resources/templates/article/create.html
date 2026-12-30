@@ -1,0 +1,37 @@
+<!--
+Student Name: yang xinqi
+Student ID: S1580542
+BIT235 Assessment 2 Part B
+-->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Article</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: navigation}"></div>
+<div style="padding:20px;max-width:700px;margin:0 auto;">
+    <h2>Create New Article</h2>
+    <form th:action="@{/articles/create}" method="post" onsubmit="return confirm('Save new article?');">
+        <div>
+            <label>Title:</label>
+            <input type="text" name="title" required minlength="3"/>
+        </div>
+        <div>
+            <label>Content:</label>
+            <textarea name="content" rows="8" required></textarea>
+        </div>
+        <div>
+            <label>Category:</label>
+            <select name="categoryId">
+                <option th:each="cat : ${categories}" th:value="${cat.id}" th:text="${cat.name}"></option>
+            </select>
+        </div>
+        <button type="submit">Save Article</button>
+    </form>
+</div>
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

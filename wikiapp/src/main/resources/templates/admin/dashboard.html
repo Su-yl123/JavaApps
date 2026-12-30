@@ -1,0 +1,35 @@
+<!--
+Student Name: yang xinqi
+Student ID: S1580542
+BIT235 Assessment 2 Part B
+-->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: navigation}"></div>
+<div style="padding:20px;max-width:950px;margin:0 auto;">
+    <h1>Admin Dashboard</h1>
+    <div style="margin:15px 0;">
+        <a th:href="@{/articles/create}"><button>Create New Article</button></a>
+    </div>
+    <h2>All Articles</h2>
+    <div th:each="art : ${articles}" style="border:1px solid #ccc;padding:10px;margin:8px 0;">
+        <span th:text="${art.title}"></span>
+        <a th:href="@{/articles/edit/{id}(id=${art.id})}"> Edit </a>
+        <a th:href="@{/articles/delete/{id}(id=${art.id})}" onclick="return confirm('Are you sure delete this article?');">Delete</a>
+    </div>
+
+    <h3>Create new Category</h3>
+    <form th:action="@{/categories/create}" method="post">
+        <input type="text" name="name" required placeholder="Category name"/>
+        <button type="submit">Add Category</button>
+    </form>
+</div>
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

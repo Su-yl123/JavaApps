@@ -1,0 +1,26 @@
+<!--
+Student Name: yang xinqi
+Student ID: S1580542
+BIT235 Assessment 2 Part B
+-->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${category.name}"></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: navigation}"></div>
+<div style="padding:20px;max-width:850px;margin:0 auto;">
+    <h1 th:text="${category.name}"></h1>
+    <h3>Articles in this category</h3>
+    <div th:each="art : ${articles}">
+        <h4><a th:href="@{/articles/{id}(id=${art.id})}" th:text="${art.title}"></a></h4>
+        <p th:text="${art.summary}"></p>
+        <hr/>
+    </div>
+</div>
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>
